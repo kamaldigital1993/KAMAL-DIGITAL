@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कमल डिजिटल | आपले सरकार व सेतू सुविधा केंद्र, जामनेर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header & Nav */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fdba74;
+    }
+
+    .btn-call-top {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+
+    .btn-call-top:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0f172a 100%);
+      color: #fff;
+      padding: 56px 20px 64px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fed7aa;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 26px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .hero-meta div {
+      background: rgba(15, 23, 42, 0.45);
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* Main Sections */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title h3 {
+      font-size: 1.85rem;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Service Grid */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+      border-color: #bfdbfe;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .card-header h4 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .card-header small {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+      color: #1e293b;
+    }
+
+    .service-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .service-note {
+      background: #fff7ed;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: #7c2d12;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 20px;
+    }
+
+    .features-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-box {
+      text-align: center;
+      padding: 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .feature-box .icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-box h5 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .feature-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 26px;
+    }
+
+    .contact-card,
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+
+    .contact-item .c-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .contact-item span,
+    .contact-item a {
+      color: #334155;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        justify-content: center;
+        text-align: center;
+      }
+      .hero {
+        padding: 40px 16px;
+      }
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">क</div>
+        <div class="brand-text">
+          <h1>कमल डिजिटल</h1>
+          <span>सेतू सुविधा केंद्र • CSC • आपले सरकार सेवा केंद्र</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">आमच्या सेवा</a>
+        <a href="#why-us">वैशिष्ट्ये</a>
+        <a href="#contact">संपर्क व पत्ता</a>
+        <a href="tel:8888664482" class="btn-call-top">📞 8888664482</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">✨ शासनमान्य डिजिटल व नागरिक सेवा केंद्र, जामनेर</div>
+      <h2>तहसील, शैक्षणिक, शेती व सर्व शासकीय ऑनलाइन कामांचे एकमेव विश्वसनीय ठिकाण!</h2>
+      <p>
+        <strong>कमल डिजिटल</strong> मध्ये आपले स्वागत आहे. सेतू सुविधा केंद्र, आपले सरकार, रेशन कार्ड, पॅन-आधार,
+        शिष्यवृत्ती, पीक विमा, फार्मर आयडी आणि सर्व प्रकारची प्रिंटिंग व डॉक्युमेंट कामे जलद, अचूक आणि पारदर्शकपणे केली जातात.
+      </p>
+      <div class="hero-meta">
+        <div><strong>प्रो. प्रा.:</strong> आनंद ईश्वरलाल सुरडकर</div>
+        <div><strong>पत्ता:</strong> BOT कॉम्प्लेक्स, वाकी रोड, तहसीलसमोर, जामनेर</div>
+        <div><strong>मोबाईल:</strong> 8888664482</div>
+      </div>
+      <div class="hero-actions">
+        <a href="tel:8888664482" class="btn btn-primary">📞 थेट कॉल करा</a>
+        <a href="https://wa.me/918888664482?text=नमस्कार%20आनंद%20भाऊ,%20मला%20कमल%20डिजिटलच्या%20सेवांबद्दल%20माहिती%20हवी%20आहे." target="_blank" class="btn btn-whatsapp">💬 व्हॉट्सॲपवर संपर्क</a>
+        <a href="#services" class="btn btn-outline">📋 सर्व सेवा पहा</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="container" id="services">
+    <div class="section-title">
+      <h3>आमच्याकडे उपलब्ध असलेल्या सर्व सेवा (सविस्तर माहिती)</h3>
+      <p>खालील कॅटेगरीनुसार आपल्या कामाची संपूर्ण माहिती पहा आणि आवश्यक कागदपत्रांसह केंद्राला भेट द्या किंवा व्हॉट्सॲपवर विचारा.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterServices('all', this)">सर्व सेवा</button>
+      <button class="filter-btn" onclick="filterServices('tehsil', this)">आपले सरकार / तहसील</button>
+      <button class="filter-btn" onclick="filterServices('ration', this)">रेशन / पॅन / आधार</button>
+      <button class="filter-btn" onclick="filterServices('edu', this)">शैक्षणिक व शिष्यवृत्ती</button>
+      <button class="filter-btn" onclick="filterServices('agri', this)">शेतीविषयक व विमा</button>
+      <button class="filter-btn" onclick="filterServices('legal', this)">कायदेशीर व प्रतिज्ञापत्रे</button>
+      <button class="filter-btn" onclick="filterServices('print', this)">प्रिंटिंग व डिजिटल कामे</button>
+    </div>
+
+    <div class="service-grid" id="serviceGrid">
+
+      <!-- 1. Aaple Sarkar / Tehsil -->
+      <article class="service-card" data-category="tehsil">
+        <div class="card-header">
+          <div class="card-icon">🏛️</div>
+          <div>
+            <h4>आपले सरकार / सेतू सुविधा व तहसील कामे</h4>
+            <small>सर्व शासकीय दाखले व प्रमाणपत्रे</small>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>उत्पन्नाचा दाखला (Income Certificate):</strong> १ वर्ष व ३ वर्षांचा उत्पन्नाचा दाखला.</li>
+          <li><strong>वय, राष्ट्रीयत्व आणि अधिवास दाखला (Domicile & Nationality).</strong></li>
+          <li><strong>नॉन-क्रिमी लेयर प्रमाणपत्र (Non-Creamy Layer Certificate).</strong></li>
+          <li><strong>EWS प्रमाणपत्र (आर्थिकदृष्ट्या दुर्बल घटक).</strong></li>
+          <li><strong>जातीचा दाखला (Caste Certificate) व जात पडताळणी (Caste Validity) ऑनलाइन अर्ज.</strong></li>
+          <li><strong>ज्येष्ठ नागरिक दाखला, रहिवासी दाखला, डोंगरी दाखला व इतर तहसील प्रमाणपत्रे.</strong></li>
+        </ul>
+        <div class="service-note">
+          <strong>आवश्यक मुख्य कागदपत्रे:</strong> आधार कार्ड, रेशन कार्ड, शाळा सोडल्याचा दाखला (TC), फोटो व तलाठी उत्पन्न अहवाल (कामनिहाय बदलू शकते).
+        </div>
+      </article>
+
+      <!-- 2. Ration, PAN, Aadhaar -->
+      <article class="service-card" data-category="ration">
+        <div class="card-header">
+          <div class="card-icon">🪪</div>
+          <div>
+            <h4>रेशन कार्ड, पॅन कार्ड व आधार सेवा</h4>
+            <small>ओळखपत्र व कुटुंब कार्ड संबंधित कामे</small>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>नवीन रेशन कार्ड अर्ज</strong> व नाव नोंदणी / कमी करणे (Add/Remove Member).</li>
+          <li><strong>रेशन कार्डमधील दुरुस्ती</strong> (नाव, पत्ता, जन्मतारीख इ.) व विभक्त रेशन कार्ड अर्ज.</li>
+          <li><strong>नवीन पॅन कार्ड (New PAN)</strong> काढणे व हरवलेले पॅन कार्ड पुन्हा मिळवणे.</li>
+          <li><strong>पॅन कार्ड दुरुस्ती</strong> व आधार-पॅन लिंक (PAN-Aadhaar Link).</li>
+          <li><strong>आधार कार्ड सेवा:</strong> आधार प्रिंट, पत्ता अपडेट मार्गदर्शन व संबंधित ऑनलाइन कामे.</li>
+          <li><strong>मतदान कार्ड (Voter ID)</strong> नवीन नोंदणी व दुरुस्ती अर्ज.</li>
+        </ul>
+        <div class="service-note">
+          <strong>टीप:</strong> रेशन कार्ड व ओळखपत्रांच्या कामासाठी कुटुंबातील सदस्यांचे आधार कार्ड व नोंदणीकृत मोबाईल सोबत ठेवावा.
+        </div>
+      </article>
+
+      <!-- 3. Education & Scholarships -->
+      <article class="service-card" data-category="edu">
+        <div class="card-header">
+          <div class="card-icon">🎓</div>
+          <div>
+            <h4>शैक्षणिक, शिष्यवृत्ती व प्रवेश फॉर्म</h4>
+            <small>विद्यार्थ्यांसाठी सर्व ऑनलाइन अर्ज</small>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>महाडीबीटी (MahaDBT) शिष्यवृत्ती अर्ज:</strong> सर्व प्रवर्गांचे नूतनीकरण व नवीन अर्ज.</li>
+          <li><strong>कॉलेज व शाळा प्रवेश फॉर्म:</strong> अकरावी (FYJC), पदवी, ITI, डिप्लोमा व उच्च शिक्षण प्रवेश.</li>
+          <li><strong>स्पर्धा परीक्षा अर्ज:</strong> पोलीस भरती, तलाठी, MPSC, SSC, रेल्वे व इतर सरकारी नोकरभरती फॉर्म.</li>
+          <li><strong>परीक्षा फॉर्म, हॉल तिकीट डाउनलोड व निकाल प्रिंट.</strong></li>
+          <li><strong>गॅप सर्टिफिकेट (Gap Certificate)</strong> व शैक्षणिक प्रतिज्ञापत्रे तयार करून मिळतील.</li>
+        </ul>
+        <div class="service-note">
+          <strong>विद्यार्थ्यांसाठी खास:</strong> फॉर्म भरताना फोटो-सही रिसाइज करून अचूक अपलोड केली जाते.
+        </div>
+      </article>
+
+      <!-- 4. Agriculture & Insurance -->
+      <article class="service-card" data-category="agri">
+        <div class="card-header">
+          <div class="card-icon">🌾</div>
+          <div>
+            <h4>शेतीविषयक, पीक विमा व शेतकरी सेवा</h4>
+            <small>शेतकरी बांधवांसाठी विशेष डिजिटल केंद्र</small>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>पीक विमा (PMFBY):</strong> खरीप व रब्बी पीक विमा ऑनलाइन नोंदणी व नुकसान भरपाई तक्रार (Intimation).</li>
+          <li><strong>फार्मर आयडी (Farmer ID / Agristack)</strong> नोंदणी व शेतकरी कार्ड तयार करणे.</li>
+          <li><strong>PM-Kisan सम्मान निधी:</strong> नवीन नोंदणी, e-KYC व स्टेटस तपासणी.</li>
+          <li><strong>७/१२ उतारा, ८-अ उतारा व फेरफार</strong> ऑनलाइन काढून प्रिंट मिळेल.</li>
+          <li><strong>महाडीबीटी कृषी योजना अर्ज:</strong> ट्रॅक्टर, ठिबक सिंचन, पाईपलाईन व इतर अनुदान योजना.</li>
+          <li><strong>ई-पीक पाहणी व बियाणे/खते संबंधित ऑनलाइन मार्गदर्शन.</strong></li>
+        </ul>
+        <div class="service-note">
+          <strong>शेतकरी मित्रांसाठी:</strong> ७/१२, बँक पासबुक आणि आधार लिंक मोबाईल नंबर सोबत आणावा.
+        </div>
+      </article>
+
+      <!-- 5. Legal & Affidavits -->
+      <article class="service-card" data-category="legal">
+        <div class="card-header">
+          <div class="card-icon">⚖️</div>
+          <div>
+            <h4>कायदेशीर कागदपत्रे, प्रतिज्ञापत्रे व व्यवसाय नोंदणी</h4>
+            <small>अधिकृत मसुदे व ऑनलाइन नोंदणी</small>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>सर्व प्रकारची प्रतिज्ञापत्रे (Affidavits):</strong> नावात बदल, उत्पन्नाचे प्रतिज्ञापत्र, शैक्षणिक गॅप, रहिवासी व इतर.</li>
+          <li><strong>करारनामा व स्टॅम्प मसुदा टायपिंग</strong> (मराठी व इंग्रजी).</li>
+          <li><strong>उद्यम आधार (Udyam Aadhaar / MSME) नोंदणी</strong> व हरवलेले सर्टिफिकेट शोधणे.</li>
+          <li><strong>शॉप ॲक्ट (गुमास्ता परवाना)</strong> व छोटे व्यावसायिक ऑनलाइन नोंदणी अर्ज.</li>
+          <li><strong>NPS (नॅशनल पेन्शन सिस्टम)</strong> व इतर CSC डिजिटल सेवा पोर्टलद्वारे विमा/पेन्शन नोंदणी.</li>
+        </ul>
+        <div class="service-note">
+          <strong>विशेष सुविधा:</strong> त्वरित अचूक टायपिंग व प्रिंटिंग एकाच छताखाली उपलब्ध.
+        </div>
+      </article>
+
+      <!-- 6. Printing, Scanning & Digitization -->
+      <article class="service-card" data-category="print">
+        <div class="card-header">
+          <div class="card-icon">🖨️</div>
+          <div>
+            <h4>प्रिंटिंग, झेरॉक्स, स्कॅनिंग व डॉक्युमेंट सेवा</h4>
+            <small>दररोजच्या ऑफिस व वैयक्तिक कामांसाठी</small>
+          </div>
+        </div>
+        <ul class="service-list">
+          <li><strong>ब्लॅक अँड व्हाईट व कलर प्रिंटआउट, झेरॉक्स (Xerox).</strong></li>
+          <li><strong>कागदपत्रे स्कॅनिंग व PDF तयार करणे</strong> (मेल किंवा व्हॉट्सॲपवर पाठवले जाईल).</li>
+          <li><strong>स्कॅन केलेल्या इमेजमधून editable Word व Excel फाईल तयार करणे.</strong></li>
+          <li><strong>पासपोर्ट साईज फोटो, लॅमिनेशन</strong> व डॉक्युमेंट अर्ज फॉरमॅटिंग.</li>
+          <li><strong>मराठी व इंग्रजी टायपिंग</strong> (बायोडाटा/रिझ्युमे, अर्ज, निमंत्रणपत्रिका, पोस्टर्स).</li>
+          <li><strong>ग्राहक सपोर्ट व ऑनलाइन तक्रार/अर्ज ट्रॅकिंग मदत.</strong></li>
+        </ul>
+        <div class="service-note">
+          <strong>ऑनलाइन पाठवा:</strong> व्हॉट्सॲपवर (8888664482) डॉक्युमेंट पाठवा आणि तयार झाल्यावर प्रिंट घेऊन जा!
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Why Us Strip -->
+  <section class="info-strip" id="why-us">
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="icon">⚡</div>
+        <h5>जलद आणि अचूक काम</h5>
+        <p>सर्व ऑनलाइन फॉर्म आणि दाखल्यांची कामे वेळेत व कोणत्याही चुकीशिवाय केली जातात.</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">🤝</div>
+        <h5>विश्वासार्ह मार्गदर्शन</h5>
+        <p>प्रत्येक कामासाठी कोणती कागदपत्रे लागतील याची स्पष्ट व योग्य माहिती दिली जाते.</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">📍</div>
+        <h5>सोयीस्कर ठिकाण</h5>
+        <p>तहसील कार्यालयाच्या अगदी समोर असल्यामुळे तुमचा वेळ आणि प्रवास वाचतो.</p>
+      </div>
+      <div class="feature-box">
+        <div class="icon">💻</div>
+        <h5>डिजिटल सपोर्ट</h5>
+        <p>सर्व सरकारी पोर्टल, प्रिंटिंग, स्कॅनिंग आणि डॉक्युमेंट रूपांतरण एकाच ठिकाणी.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="container" id="contact">
+    <div class="section-title">
+      <h3>संपर्क आणि केंद्राचा पत्ता</h3>
+      <p>कोणत्याही कामाची चौकशी करण्यासाठी खालील नंबरवर कॉल करा किंवा व्हॉट्सॲपवर मेसेज पाठवा.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h4 style="color: var(--primary); font-size: 1.25rem; margin-bottom: 18px;">कमल डिजिटल — संपर्क माहिती</h4>
+
+        <div class="contact-item">
+          <div class="c-icon">👤</div>
+          <div>
+            <strong>प्रोप्रायटर (मालक)</strong>
+            <span>आनंद ईश्वरलाल सुरडकर</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <strong>मोबाईल व व्हॉट्सॲप नंबर</strong>
+            <a href="tel:8888664482"><strong>8888664482</strong></a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <strong>पूर्ण पत्ता</strong>
+            <span>कमल डिजिटल, BOT कॉम्प्लेक्स, वाकी रोड, तहसील कार्यालयासमोर, जामनेर, जि. जळगाव, महाराष्ट्र.</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="c-icon">⏰</div>
+          <div>
+            <strong>कामाची वेळ</strong>
+            <span>सोमवार ते शनिवार: सकाळी ९:३० ते संध्याकाळी ७:३०</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h4 style="color: var(--primary); font-size: 1.25rem; margin-bottom: 14px;">त्वरित व्हॉट्सॲप चौकशी फॉर्म</h4>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;">तुमचे नाव व काम निवडा — मेसेज थेट व्हॉट्सॲपवर उघडेल.</p>
+        <form onsubmit="sendToWhatsApp(event)">
+          <div class="form-group">
+            <label for="custName">तुमचे नाव</label>
+            <input type="text" id="custName" placeholder="उदा. राजेश पाटील" required />
+          </div>
+          <div class="form-group">
+            <label for="serviceType">कोणते काम आहे?</label>
+            <select id="serviceType" required>
+              <option value="उत्पन्न / जात / अधिवास / नॉन-क्रिमी लेयर दाखला">उत्पन्न / जात / अधिवास / नॉन-क्रिमी लेयर दाखला</option>
+              <option value="रेशन कार्ड / पॅन कार्ड / आधार सेवा">रेशन कार्ड / पॅन कार्ड / आधार सेवा</option>
+              <option value="शैक्षणिक प्रवेश / महाडीबीटी शिष्यवृत्ती / परीक्षा फॉर्म">शैक्षणिक प्रवेश / महाडीबीटी शिष्यवृत्ती / परीक्षा फॉर्म</option>
+              <option value="पीक विमा / फार्मर आयडी / ७/१२ उतारा">पीक विमा / फार्मर आयडी / ७/१२ उतारा</option>
+              <option value="प्रतिज्ञापत्र (Affidavit) / उद्यम आधार">प्रतिज्ञापत्र (Affidavit) / उद्यम आधार</option>
+              <option value="प्रिंटिंग / झेरॉक्स / स्कॅनिंग / Word-Excel काम">प्रिंटिंग / झेरॉक्स / स्कॅनिंग / Word-Excel काम</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custMsg">थोडक्यात माहिती (ऐच्छिक)</label>
+            <textarea id="custMsg" rows="3" placeholder="तुमच्या कामाबद्दल अधिक माहिती लिहा..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width: 100%; justify-content: center;">
+            💬 व्हॉट्सॲपवर मेसेज पाठवा
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 <strong>कमल डिजिटल</strong> | सेतू सुविधा केंद्र • CSC • आपले सरकार सेवा केंद्र, जामनेर.</p>
+    <p style="margin-top: 6px;">प्रो. प्रा. <strong>आनंद ईश्वरलाल सुरडकर</strong> | संपर्क: <strong>8888664482</strong></p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918888664482?text=नमस्कार%20आनंद%20भाऊ,%20मला%20ऑनलाइन%20कामाबद्दल%20माहिती%20हवी%20आहे." target="_blank" class="float-wa">
+    💬 व्हॉट्सॲप करा
+  </a>
+
+  <script>
+    function filterServices(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.service-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const msg = document.getElementById('custMsg').value.trim();
+
+      const fullText = `नमस्कार आनंद भाऊ (कमल डिजिटल),%0Aमी *${encodeURIComponent(name)}*.%0Aमला खालील कामाबद्दल माहिती हवी आहे:%0A*सेवा:* ${encodeURIComponent(service)}${msg ? `%0A*माहिती:* ${encodeURIComponent(msg)}` : ''}`;
+      window.open(`https://wa.me/918888664482?text=${fullText}`, '_blank');
+    }
+  </script>
+</body>
+</html>
